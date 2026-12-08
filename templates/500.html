@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Something went wrong | {{ profile.name }}{% endblock %}
+{% block content %}
+<section class="section pt-5">
+  <div class="container prose-wide">
+    <span class="section-eyebrow">500 Error</span>
+    <h1>Something went wrong</h1>
+    <p class="lead">The server hit an unexpected error. Try refreshing or heading back to the homepage.</p>
+    <a class="btn btn-accent" href="{{ url_for('index') }}">Go to the homepage</a>
+  </div>
+</section>
+{% endblock %}

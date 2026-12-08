@@ -2,27 +2,37 @@
 
 PROFILE = {
     "name": "Camille C. Contemprato",
-    "title": "IT Support & Application Support Specialist",
+    "title": "Python Web Developer & Application Support Specialist",
+    "availability": "Available for Python & App Support Roles · Biñan, PH",
     "tagline": (
-        "Three years keeping enterprise devices, systems, and data running "
-        "for the people who rely on them."
+        "Building full-stack Python web applications and keeping enterprise "
+        "systems, databases, and workflows running reliably."
     ),
     "location": "Biñan City, Laguna, Philippines",
-    "stack": ["Python", "Java", "C#"],
+    "stack": ["Python", "Flask", "SQL", "JavaScript"],
+    "hero_pills": [
+        {"icon": "briefcase", "label": "3+ Years Enterprise IT & HRIS"},
+        {"icon": "code", "label": "Python · Flask · SQL · JS"},
+        {"icon": "award", "label": "ITIL® Foundation Certified"},
+    ],
     "bio": [
-        "I'm an IT support specialist with 3+ years of experience across service "
-        "desk operations, end-user support, and live production systems. I've "
-        "managed high-volume ticket queues with strict SLA targets, enrolled and "
-        "secured devices with Microsoft Intune, and supported web-based HRIS "
-        "applications for multiple enterprise clients.",
-        "I enjoy finding the root cause of a problem, writing Python code to "
-        "automate fixes, and documenting solutions so the next person can resolve "
-        "issues faster. I hold an ITIL Foundation certification and a BS in "
-        "Information Technology from Cavite State University.",
+        "I'm a Python web developer and application support specialist with "
+        "3+ years of experience building full-stack web applications and "
+        "supporting live enterprise systems. I specialize in Python, Flask, "
+        "and SQL—developing clean, modular web apps alongside data validation, "
+        "system configuration, and production troubleshooting.",
+        "I enjoy finding the root cause of complex issues, automating repetitive "
+        "workflows, and writing clear documentation so teams can move faster. "
+        "I hold an ITIL Foundation certification and a BS in Information "
+        "Technology from Cavite State University.",
     ],
     "contact_blurb": (
-        "I'm open to IT support, service desk, and application support roles. "
-        "The fastest way to reach me is email."
+        "I'm open to Python web development, application support, and technical "
+        "operations roles. The fastest way to reach me is email."
+    ),
+    "hosting_note": (
+        "Live demos run on Render's free tier if an app hasn't been visited "
+        "recently, the first load may take 30-50 seconds while the server wakes up."
     ),
     "github": "https://github.com/xXxNyxXxxx",
     "linkedin": "https://linkedin.com/in/camille-contemprato",
@@ -30,165 +40,312 @@ PROFILE = {
 }
 
 SKILLS = {
-    "IT support": [
-        "Windows, basic macOS & Linux",
-        "Hardware & software troubleshooting",
-        "Device setup & deployment",
-        "Preventive maintenance",
-        "TeamViewer & AnyDesk",
-        "Basic networking (IP, DNS)",
+    "Python & web development": [
+        "Python & Flask",
+        "Jinja2 & Bootstrap 5",
+        "HTML5, CSS3 & JavaScript",
+        "SQLAlchemy & REST APIs",
+        "Git & GitHub workflows",
     ],
-    "Service desk & access": [
-        "Ivanti ticketing",
-        "Incident logging & escalation",
-        "SLA compliance",
-        "IT asset management (ITAMS)",
-        "Active Directory (basic)",
-        "Password resets & user provisioning",
-    ],
-    "Enterprise platforms": [
-        "Microsoft 365",
-        "Microsoft Intune (MDM)",
-        "ManageEngine",
-        "Trellix & Duo",
-        "Forescout",
-        "PowerShell scripts",
-    ],
-    "Data & business systems": [
-        "SQL (CRUD, joins)",
-        "Data validation & migration",
+    "Databases & business systems": [
+        "SQL (CRUD, joins, data validation)",
+        "SQLite & PostgreSQL",
+        "Data migration & integrity checks",
         "HRIS: Payroll, Employee Records, Attendance",
-        "Microsoft Excel",
+        "Pandas & Plotly data analysis",
     ],
-    "Development": [
-        "HTML, CSS, Bootstrap",
-        "JavaScript",
-        "Java, C#, ASP.NET, Python",
-        "Spring Boot, Node.js, React, Flask",
-        "Git & GitHub",
-    ],
-    "Documentation & process": [
-        "Process flows & workflows",
-        "User guides & manuals",
+    "Application & production support": [
+        "Root-cause analysis & debugging",
+        "Live production support",
+        "Pre & post-deployment testing",
         "Requirements gathering",
-        "User training",
+        "Technical guides & user training",
+    ],
+    "Enterprise platforms & security": [
+        "Microsoft Intune (MDM) & Microsoft 365",
+        "ManageEngine & PowerShell scripts",
+        "Trellix & Duo security",
+        "Ivanti ticketing & SLA compliance",
+        "IT asset management (ITAMS)",
     ],
 }
 
-# Work projects are described without client names. Add a "github" or "live"
-# URL only when a public link exists; the page hides buttons for empty values.
 PROJECTS = [
     {
-        "id": "hris-implementation",
-        "title": "HRIS System Implementation",
-        "summary": "Payroll, employee records, and attendance modules configured to client requirements.",
+        "id": "taskflow",
+        "category": "web",
+        "status": "Live Sandbox",
+        "images": [
+            {
+                "src": "images/projects/taskflow/taskflow-signin.png",
+                "caption": "TaskFlow Sign-in & Role-based Access Control (RBAC) Landing Page",
+            },
+            {
+                "src": "images/projects/taskflow/taskflow-superadmin-overview.png",
+                "caption": "Super Admin - multi-tenant workspace overview & high-level KPIs",
+            },
+            {
+                "src": "images/projects/taskflow/taskflow-superadmin-kanban-projects.png",
+                "caption": "Super Admin - organization-wide Kanban board across active projects",
+            },
+            {
+                "src": "images/projects/taskflow/taskflow-superadmin-analytics.png",
+                "caption": "Super Admin - interactive workload & completion analytics charts",
+            },
+            {
+                "src": "images/projects/taskflow/taskflow-superadmin-calendar.png",
+                "caption": "Super Admin - master milestone & deadline calendar view",
+            },
+            {
+                "src": "images/projects/taskflow/taskflow-superadmin-teamgovernance.png",
+                "caption": "Super Admin - role-based team governance & user permission controls",
+            },
+            {
+                "src": "images/projects/taskflow/taskflow-superadmin-workspace-projects.png",
+                "caption": "Super Admin - workspace project directory & assignment management",
+            },
+            {
+                "src": "images/projects/taskflow/taskflow-superadmin-workspace-settings.png",
+                "caption": "Super Admin - tenant workspace configuration & deadline policy settings",
+            },
+            {
+                "src": "images/projects/taskflow/taskflow-lead-overview.png",
+                "caption": "Project Lead - team progress overview & pending deadline extension requests",
+            },
+            {
+                "src": "images/projects/taskflow/taskflow-lead-kanban-project.png",
+                "caption": "Project Lead - project Kanban board with subtask delegation controls",
+            },
+            {
+                "src": "images/projects/taskflow/taskflow-member-kanbanview.png",
+                "caption": "Member - focused personal Kanban task board & status updates",
+            },
+        ],
+        "title": "TaskFlow Multi-Tenant Kanban SaaS",
+        "summary": "Role-based project management web app with Super Admin analytics, team governance, subtask delegation, and deadline controls.",
         "description": (
-            "Supported web-based HRIS applications from business planning through "
-            "deployment to live production, configuring each module around the "
-            "client's own requirements."
+            "A multi-tenant Kanban and project management SaaS web application built "
+            "with Python and Flask, architected around strict role-based permissions "
+            "for Super Admins, Project Leads, and Team Members."
         ),
         "highlights": [
-            "Implemented Payroll, Employee Records, and Attendance modules",
-            "Gathered business requirements and translated them into system configurations",
-            "Ran test cases before and after deployment to confirm stability",
-            "Delivered user training and client-facing demonstrations",
+            "Engineered a three-tier role-based access control (RBAC) system separating Super Admin, Project Lead, and Member views and permissions",
+            "Built a Super Admin command center featuring workspace-wide analytics charts, master calendar tracking, team governance, and tenant settings",
+            "Implemented Project Lead workflows for subtask delegation, project overview monitoring, and configurable deadline extension caps",
+            "Designed a streamlined Member Kanban board focused on daily task execution, status transitions, and deadline visibility",
+            "Structured with modular Flask Blueprints, SQLAlchemy models, service layers, and environment-based configuration",
         ],
-        "tech": ["HRIS", "SQL", "Web applications", "Documentation"],
+        "tech": ["Python", "Flask", "SQLAlchemy", "JavaScript", "Bootstrap 5"],
         "github": None,
-        "live": None,
+        "live": "https://taskflow-sandbox.onrender.com/",
         "featured": True,
     },
     {
-        "id": "sql-data-migration",
-        "title": "SQL Data Migration & Cleanup",
-        "summary": "Migrating, validating, and correcting records in live production databases.",
+        "id": "pdf-to-audiobook",
+        "category": "web",
+        "status": "Live Demo",
+        "images": [
+            {
+                "src": "images/projects/pdf-to-audiobook-converter/audio-converter.png",
+                "caption": "PDF-to-Audiobook Converter"
+            }
+        ],
+        "title": "PDF-to-Audiobook Converter",
+        "summary": "Full-stack Flask web app that extracts text from PDFs and generates spoken audio via the ElevenLabs API.",
         "description": (
-            "Handled data corrections and migration work across HR and payroll "
-            "systems, focused on keeping production data accurate and consistent."
+            "A web application that converts uploaded PDF documents into playable "
+            "and downloadable audio files using a clean, swappable text-to-speech "
+            "service architecture."
         ),
         "highlights": [
-            "Wrote SQL queries (CRUD operations and joins) for updates and corrections",
-            "Analysed discrepancies between HR and payroll data",
-            "Validated records after changes to protect data integrity",
+            "Integrated the ElevenLabs Text-to-Speech API behind a swappable provider design pattern",
+            "Built server-side PDF text extraction, validation, and audio file handling in Flask",
+            "Deployed on Render via GitHub with secure environment variable management",
         ],
-        "tech": ["SQL", "Data validation", "Data migration"],
-        "github": None,
-        "live": None,
+        "tech": ["Python", "Flask", "ElevenLabs API", "REST API", "HTML/CSS"],
+        "github": "https://github.com/xXxNyxXxxx/pdf-to-audiobook",
+        "live": "https://pdf-to-audiobook-7spw.onrender.com/",
         "featured": True,
     },
     {
-        "id": "production-support",
-        "title": "Multi-Client Production Support",
-        "summary": "Resolving live-system issues for several enterprise clients under tight deadlines.",
+        "id": "typeflow",
+        "category": "web",
+        "status": "Live Demo",
+        "images": [
+            {
+                "src": "images/projects/typeflow/typeflow-speedtest.png",
+                "caption": "TypeFlow Typing Speed Test"
+            }
+        ],
+        "title": "TypeFlow Typing Speed Test",
+        "summary": "API-driven Flask typing speed test with multi-duration timers, difficulty tiers, and personal best tracking.",
         "description": (
-            "Provided ongoing support for live systems and client databases, "
-            "working to resolve issues quickly and keep downtime low."
+            "An interactive typing speed benchmark application powered by a Flask "
+            "backend API and responsive client-side WPM and accuracy tracking."
         ),
         "highlights": [
-            "Supported multiple enterprise clients at the same time",
-            "Identified root causes and delivered fixes with minimal supervision",
-            "Wrote technical documentation to speed up later support work",
+            "Created 15s, 30s, and 60s timed test modes across Easy, Medium, and Hard difficulty levels",
+            "Implemented real-time WPM, accuracy calculation, and collapsible typing hints",
+            "Added persistent localStorage personal best scoreboards per difficulty mode",
         ],
-        "tech": ["Production support", "SQL", "Troubleshooting", "Documentation"],
-        "github": None,
-        "live": None,
+        "tech": ["Python", "Flask", "REST API", "JavaScript", "CSS3"],
+        "github": "https://github.com/xXxNyxXxxx/typing-speed-test",
+        "live": "https://typing-speed-test-79m3.onrender.com/",
         "featured": True,
     },
+
     {
-        "id": "device-and-access-management",
-        "title": "Enterprise Device & Access Management",
-        "summary": "Securing and deploying to company devices with Intune, Trellix, Duo, and ManageEngine.",
+        "id": "cafe-mija",
+        "category": "web",
+        "status": "In Development · Private Client Build",
+        "images": [
+            {
+                "src": "images/projects/cafe-mija/cafe-mija-customer-menu.png",
+                "caption": "Customer storefront & categorized digital menu browsing",
+            },
+            {
+                "src": "images/projects/cafe-mija/cafe-mija-customer-addtobag-customize-order.png",
+                "caption": "Item customization modal & interactive shopping bag drawer",
+            },
+            {
+                "src": "images/projects/cafe-mija/cafe-mija-customer-checkout.png",
+                "caption": "Checkout flow with 1 km delivery radius check & E-Wallet/COD options",
+            },
+            {
+                "src": "images/projects/cafe-mija/cafe-mija-customer-orders-and-history.png",
+                "caption": "Customer order tracking & past purchase history view",
+            },
+            {
+                "src": "images/projects/cafe-mija/cafe-mija-customer-eventbooking.png",
+                "caption": "Private cafe event & catering booking inquiry form",
+            },
+            {
+                "src": "images/projects/cafe-mija/cafe-mija-admin-store-front.png",
+                "caption": "Owner admin portal — storefront status & operational overview",
+            },
+            {
+                "src": "images/projects/cafe-mija/cafe-mija-admin-live-order.png",
+                "caption": "Admin live order queue with real-time status updates",
+            },
+            {
+                "src": "images/projects/cafe-mija/cafe-mija-admin-menu.png",
+                "caption": "Admin menu & inventory management (add, edit, toggle availability)",
+            },
+            {
+                "src": "images/projects/cafe-mija/cafe-mija-admin-event-inq.png",
+                "caption": "Admin event booking inquiry review & scheduling dashboard",
+            },
+        ],
+        "title": "Cafe Mija Ordering & Event Booking Platform",
+        "summary": "Custom online ordering and event inquiry web app with 1 km delivery radius checks, order tracking, and an owner admin dashboard.",
         "description": (
-            "As a service desk analyst, I managed how company devices were "
-            "configured, secured, and supplied with software."
+            "A full-stack Flask web application built for a local cafe owner to "
+            "digitize menu browsing, enforce neighborhood delivery rules, track "
+            "live customer orders, and manage private event booking inquiries."
         ),
         "highlights": [
-            "Enforced security policies and device compliance through Microsoft Intune",
-            "Administered Trellix and Duo for endpoint protection and secure sign-in",
-            "Deployed applications remotely with ManageEngine",
-            "Ran PowerShell scripts for Microsoft 365 and Intune provisioning tasks",
+            "Built a customer-facing digital menu with item customization, interactive shopping bag, and live order history tracking",
+            "Enforced a custom 1 km delivery radius check and 250 PHP minimum order threshold prior to checkout",
+            "Implemented flexible checkout workflows supporting both E-Wallet and Cash-on-Delivery (COD) payments",
+            "Created a dedicated private event booking inquiry system for cafe reservations and group packages",
+            "Developed a role-protected owner admin dashboard to manage storefront status, live order queues, menu availability, and event inquiries",
         ],
-        "tech": ["Intune", "Microsoft 365", "Trellix", "Duo", "ManageEngine", "PowerShell"],
-        "github": None,
-        "live": None,
-        "featured": True,
-    },
-    {
-        "id": "service-desk-operations",
-        "title": "Service Desk Operations",
-        "summary": "High-volume ticket handling across chat, email, and phone with strict SLAs.",
-        "description": (
-            "Delivered Level 1 and 2 support for hardware, software, and network "
-            "issues, keeping tickets prioritised and within SLA."
-        ),
-        "highlights": [
-            "Managed and prioritised the ticket queue in Ivanti",
-            "Supported users by chat, email, inbound calls, TeamViewer, and AnyDesk",
-            "Tracked IT assets in ITAMS and submitted regular service and asset reports",
-            "Documented incidents and fixes to grow the knowledge base",
-        ],
-        "tech": ["Ivanti", "SLA management", "ITAMS", "Remote support"],
+        "tech": ["Python", "Flask", "SQLite", "JavaScript", "Bootstrap 5"],
         "github": None,
         "live": None,
         "featured": True,
     },
     {
         "id": "portfolio-website",
+        "category": "web",
+        "status": "Live Site",
+        "images": [
+            {
+                "src": "images/projects/portfolio.png",
+                "caption": "This Portfolio Website"
+            }
+        ],
         "title": "This Portfolio Website",
-        "summary": "A Flask site where all content lives in one Python data file.",
+        "summary": "Data-driven Flask portfolio where all content, skills, and case studies render from one Python module.",
         "description": (
-            "A responsive dark-mode portfolio built with Flask and Jinja2. Pages "
-            "are generated from a single data file, so adding a project needs no "
-            "HTML changes."
+            "A responsive, dual-theme portfolio built with Flask and Jinja2. "
+            "All profile details, skills, and project case studies live in a single "
+            "Python data module, keeping updates clean and modular."
         ),
         "highlights": [
-            "Dynamic project pages through slug-based routing",
-            "Secrets kept in environment variables, debug off in production",
-            "Version-controlled on GitHub and deployed to a live host",
+            "Dynamic project detail pages via slug-based routing (/project/<id>)",
+            "Interactive category filtering, multi-photo carousel support, and dark/light theme persistence",
+            "Version-controlled on GitHub and deployed on Render with environment-based secrets",
         ],
-        "tech": ["Python", "Flask", "Jinja2", "Bootstrap 5", "Git"],
+        "tech": ["Python", "Flask", "Jinja2", "Bootstrap 5", "CSS3"],
         "github": "https://github.com/xXxNyxXxxx/portfolio",
-        "live": "https://camille-portfolio.onrender.com",
+        "live": "https://camille-portfolio.onrender.com/",
+        "featured": True,
+    },
+    {
+        "id": "hris-implementation",
+        "category": "enterprise",
+        "status": "Enterprise Case Study",
+        "images": [],
+        "title": "HRIS System Implementation",
+        "summary": "Payroll, employee records, and attendance modules configured to enterprise client requirements.",
+        "description": (
+            "Supported web-based HRIS applications from business planning through "
+            "live production deployment, configuring modules around each client's "
+            "operational workflows."
+        ),
+        "highlights": [
+            "Implemented Payroll, Employee Records, and Attendance modules for enterprise clients",
+            "Gathered business requirements and translated them into system configurations",
+            "Executed pre- and post-deployment test cases to verify production stability",
+            "Delivered user training, process flows, and client-facing demonstrations",
+        ],
+        "tech": ["HRIS", "SQL", "Web Applications", "Documentation"],
+        "github": None,
+        "live": None,
+        "featured": True,
+    },
+    {
+        "id": "sql-data-migration",
+        "category": "enterprise",
+        "status": "Enterprise Case Study",
+        "images": [],
+        "title": "SQL Data Migration & Validation",
+        "summary": "Migrating, validating, and reconciling records across live HR and payroll databases.",
+        "description": (
+            "Executed data corrections, reconciliation, and migration workflows "
+            "across live HR and payroll systems to keep production records accurate."
+        ),
+        "highlights": [
+            "Wrote SQL queries (CRUD operations and multi-table joins) for data updates and fixes",
+            "Analyzed and resolved discrepancies between HR and payroll datasets",
+            "Validated migrated records post-execution to protect data integrity",
+        ],
+        "tech": ["SQL", "Data Validation", "Data Migration"],
+        "github": None,
+        "live": None,
+        "featured": True,
+    },
+    {
+        "id": "enterprise-device-support",
+        "category": "enterprise",
+        "status": "Enterprise Case Study",
+        "images": [],
+        "title": "Enterprise Device & Production Support",
+        "summary": "Endpoint security with Intune, PowerShell automation, and multi-client SLA ticket resolution.",
+        "description": (
+            "Managed corporate device compliance, remote software deployments, "
+            "and Level 1/2 incident escalations across enterprise environments."
+        ),
+        "highlights": [
+            "Enforced device compliance and security policies with Microsoft Intune, Trellix, and Duo",
+            "Ran PowerShell scripts for Microsoft 365 and Intune provisioning tasks",
+            "Deployed software remotely via ManageEngine and tracked assets in ITAMS",
+            "Resolved high-volume Ivanti tickets within strict SLA targets and authored KB guides",
+        ],
+        "tech": ["Microsoft Intune", "PowerShell", "Microsoft 365", "Ivanti", "SLA"],
+        "github": None,
+        "live": None,
         "featured": True,
     },
 ]
@@ -199,8 +356,8 @@ EXPERIENCE = [
         "company": "Trends Group Inc.",
         "period": "October 2024 to April 2026",
         "points": [
-            "Handled high-volume Level 1 and 2 tickets in Ivanti across chat, email, and calls, keeping to SLA targets",
-            "Managed devices with Microsoft Intune and administered Trellix and Duo for security and sign-in",
+            "Handled high-volume Level 1 and 2 tickets in Ivanti across chat, email, and calls, meeting strict SLA targets",
+            "Managed devices with Microsoft Intune and administered Trellix and Duo for endpoint security and sign-in",
             "Deployed software remotely with ManageEngine and ran PowerShell scripts for Microsoft 365 and Intune tasks",
             "Tracked IT assets in ITAMS and submitted regular service and asset reports",
             "Carried out preventive maintenance and component-level hardware checks on laptops and desktops",
@@ -211,11 +368,11 @@ EXPERIENCE = [
         "company": "ACLT Computing Inc.",
         "period": "July 2023 to March 2024",
         "points": [
-            "Supported web-based HRIS applications from planning through live production",
-            "Implemented Payroll, Employee Records, and Attendance modules to client requirements",
-            "Wrote SQL queries for data corrections and validation, and analysed HR and payroll discrepancies",
-            "Provided production support under tight deadlines and ran test cases before and after deployment",
-            "Wrote user guides and process flows, and delivered user training and client demonstrations",
+            "Supported web-based HRIS applications from planning through live production deployment",
+            "Implemented Payroll, Employee Records, and Attendance modules tailored to client requirements",
+            "Wrote SQL queries for data corrections and validation, resolving HR and payroll discrepancies",
+            "Provided live production support under tight deadlines and ran test cases before and after deployment",
+            "Authored user guides and process flows, and delivered user training and client demonstrations",
         ],
     },
     {
@@ -226,8 +383,7 @@ EXPERIENCE = [
             "Provided on-site and remote IT support for hardware, software, and basic network issues",
             "Delivered Level 1 and 2 support for BSRS, a TESDA-accredited system, to staff and instructors",
             "Built, configured, and maintained desktops and laptops, including upgrades and preventive maintenance",
-            "Helped non-technical staff and instructors get comfortable with mobile devices and applications",
-            "Assisted with basic CCTV monitoring and troubleshooting",
+            "Helped non-technical staff and instructors adopt mobile devices and workplace applications",
         ],
     },
 ]

@@ -1,9 +1,31 @@
+# Environment variables (keep .env.example tracked)
 .env
+.env.*
+!.env.example
+
+# Python virtual environments & bytecode
 venv/
 .venv/
+env/
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Flask local instance & logs
 instance/
+*.log
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS & editor files
 .DS_Store
+Thumbs.db
+Desktop.ini
 .idea/
 .vscode/

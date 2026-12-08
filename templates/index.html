@@ -1,25 +1,68 @@
 {% extends "base.html" %}
 {% block content %}
 <section class="hero">
+  <div class="hero-glow hero-glow-left" aria-hidden="true"></div>
+  <div class="hero-glow hero-glow-right" aria-hidden="true"></div>
+
   <div class="container">
     <div class="row align-items-center g-5">
       <div class="col-lg-7">
+        {% if profile.availability %}
+        <div class="availability-pill mb-4">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>{{ profile.availability }}</span>
+        </div>
+        {% endif %}
+
         <h1>{{ profile.title }}</h1>
         <p class="lead">{{ profile.tagline }}</p>
-        <div class="d-flex flex-wrap gap-2">
-          <a href="#projects" class="btn btn-accent">See my projects</a>
-          <a href="mailto:{{ profile.email }}" class="btn btn-outline-light">Email me</a>
+
+        <div class="d-flex flex-wrap gap-2 mb-4">
+          <a href="#projects" class="btn btn-accent">See my projects &rarr;</a>
+          <a href="#contact" class="btn btn-outline-subtle">Get in touch</a>
         </div>
+
+        {% if profile.hero_pills %}
+        <div class="credibility-pills">
+          {% for pill in profile.hero_pills %}
+          <span class="credibility-pill">
+            {% if pill.icon == "briefcase" %}
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            {% elif pill.icon == "code" %}
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            {% else %}
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            {% endif %}
+            <span>{{ pill.label }}</span>
+          </span>
+          {% endfor %}
+        </div>
+        {% endif %}
       </div>
+
       <div class="col-lg-5">
-        <pre class="code-card" aria-label="Summary of {{ profile.name }}"><code><span class="c">@app.route("/")</span>
+        <div class="hero-stage">
+          <div class="stage-layer stage-layer-back" aria-hidden="true"></div>
+          <div class="stage-layer stage-layer-accent" aria-hidden="true"></div>
+
+          <div class="terminal-window" aria-label="Summary of {{ profile.name }}">
+            <div class="terminal-header">
+              <span class="win-dot dot-red" aria-hidden="true"></span>
+              <span class="win-dot dot-yellow" aria-hidden="true"></span>
+              <span class="win-dot dot-green" aria-hidden="true"></span>
+              <span class="terminal-title">main.py</span>
+            </div>
+            <pre class="code-card"><code><span class="c">@app.route("/")</span>
 <span class="k">def</span> <span class="f">developer</span>():
     <span class="k">return</span> {
         <span class="s">"name"</span>: <span class="s">"{{ profile.name }}"</span>,
         <span class="s">"stack"</span>: [{% for s in profile.stack %}<span class="s">"{{ s }}"</span>{{ ", " if not loop.last }}{% endfor %}],
+        <span class="s">"experience"</span>: <span class="s">"3+ Years Enterprise Systems"</span>,
         <span class="s">"based_in"</span>: <span class="s">"{{ profile.location }}"</span>,
         <span class="s">"open_to_work"</span>: <span class="k">True</span>,
     }</code></pre>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -27,6 +70,7 @@
 
 <section id="about" class="section">
   <div class="container">
+    <span class="section-eyebrow">Background</span>
     <h2>About me</h2>
     <div class="prose">
       {% for paragraph in profile.bio %}<p>{{ paragraph }}</p>{% endfor %}
@@ -36,12 +80,13 @@
 
 <section id="experience" class="section">
   <div class="container">
+    <span class="section-eyebrow">Career Timeline</span>
     <h2>Experience</h2>
     <div class="jobs">
       {% for job in experience %}
       <article class="job">
         <h3>{{ job.role }}</h3>
-        <p class="job-meta">{{ job.company }}, {{ job.period }}</p>
+        <p class="job-meta">{{ job.company }} &middot; {{ job.period }}</p>
         <ul>{% for point in job.points %}<li>{{ point }}</li>{% endfor %}</ul>
       </article>
       {% endfor %}
@@ -55,12 +100,15 @@
 
 <section id="skills" class="section">
   <div class="container">
+    <span class="section-eyebrow">Capabilities</span>
     <h2>Skills</h2>
     <div class="row g-4">
       {% for group, items in skills.items() %}
-      <div class="col-sm-6 col-lg-4">
-        <h3>{{ group }}</h3>
-        <ul class="skill-list">{% for item in items %}<li>{{ item }}</li>{% endfor %}</ul>
+      <div class="col-sm-6 col-lg-3">
+        <div class="skill-card">
+          <h3>{{ group }}</h3>
+          <ul class="skill-list">{% for item in items %}<li>{{ item }}</li>{% endfor %}</ul>
+        </div>
       </div>
       {% endfor %}
     </div>
@@ -69,30 +117,112 @@
 
 <section id="projects" class="section">
   <div class="container">
-    <h2>Projects</h2>
-    <div class="row g-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+      <div>
+        <span class="section-eyebrow">Selected Work</span>
+        <h2 class="mb-1">Projects</h2>
+        <p class="section-subtitle mb-0">Full-stack Python web applications and enterprise systems work.</p>
+      </div>
+      <div class="filter-group" role="group" aria-label="Filter projects by category">
+        <button type="button" class="filter-pill active" data-filter="all">All</button>
+        <button type="button" class="filter-pill" data-filter="web">Web Development</button>
+        <button type="button" class="filter-pill" data-filter="enterprise">Enterprise &amp; Data</button>
+      </div>
+    </div>
+
+    <div class="row g-4" id="project-grid">
       {% for p in projects %}
-      <div class="col-md-6 col-lg-4">
-        <a class="project-card" href="{{ url_for('project', project_id=p.id) }}">
-          <h3>{{ p.title }}</h3>
-          <p>{{ p.summary }}</p>
-          <div class="tags">{% for t in p.tech %}<span class="tag">{{ t }}</span>{% endfor %}</div>
-        </a>
+      <div class="col-md-6 col-lg-4 project-item" data-category="{{ p.category }}">
+        <article class="project-card">
+          {% if p.images and p.images|length > 0 %}
+          <a href="{{ url_for('project', project_id=p.id) }}" class="project-thumb-wrap">
+            <img src="{{ url_for('static', filename=p.images[0].src) }}" alt="{{ p.title }} preview" class="project-thumb" loading="lazy">
+            {% if p.images|length > 1 %}
+            <span class="screen-count-badge">{{ p.images|length }} screens</span>
+            {% endif %}
+          </a>
+          {% endif %}
+
+          <div class="project-card-body">
+            {% if p.status %}
+            <span class="project-status">{{ p.status }}</span>
+            {% endif %}
+
+            <h3>
+              <a href="{{ url_for('project', project_id=p.id) }}" class="project-title-link">{{ p.title }}</a>
+            </h3>
+            <p>{{ p.summary }}</p>
+
+            <div class="tags mb-3">
+              {% for t in p.tech %}<span class="tag">{{ t }}</span>{% endfor %}
+            </div>
+
+            <div class="project-links">
+              <a href="{{ url_for('project', project_id=p.id) }}" class="card-action primary">Details &rarr;</a>
+              {% if p.live %}
+              <a href="{{ p.live }}" target="_blank" rel="noopener" class="card-action">Live Demo &#8599;</a>
+              {% endif %}
+              {% if p.github %}
+              <a href="{{ p.github }}" target="_blank" rel="noopener" class="card-action">GitHub &#8599;</a>
+              {% endif %}
+            </div>
+          </div>
+        </article>
       </div>
       {% endfor %}
     </div>
+
+    {% if profile.hosting_note %}
+    <p class="hosting-note mt-4 mb-0">
+      <strong>Note:</strong> {{ profile.hosting_note }}
+    </p>
+    {% endif %}
   </div>
 </section>
 
 <section id="contact" class="section">
   <div class="container">
+    <span class="section-eyebrow">Contact</span>
     <h2>Get in touch</h2>
     <p class="prose">{{ profile.contact_blurb }}</p>
-    <div class="d-flex flex-wrap gap-2">
+    <div class="d-flex flex-wrap align-items-center gap-2">
       <a class="btn btn-accent" href="mailto:{{ profile.email }}">{{ profile.email }}</a>
-      <a class="btn btn-outline-light" href="{{ profile.github }}" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn btn-outline-light" href="{{ profile.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
+      <button type="button" class="btn btn-outline-subtle" id="copy-email-btn" data-email="{{ profile.email }}">
+        Copy email
+      </button>
+      <a class="btn btn-outline-subtle" href="{{ profile.github }}" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-outline-subtle" href="{{ profile.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
     </div>
   </div>
 </section>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const pills = document.querySelectorAll(".filter-pill");
+    const items = document.querySelectorAll(".project-item");
+
+    pills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        pills.forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        const filter = pill.dataset.filter;
+
+        items.forEach((item) => {
+          const match = filter === "all" || item.dataset.category === filter;
+          item.classList.toggle("d-none", !match);
+        });
+      });
+    });
+
+    const copyBtn = document.getElementById("copy-email-btn");
+    if (copyBtn && navigator.clipboard) {
+      copyBtn.addEventListener("click", async () => {
+        await navigator.clipboard.writeText(copyBtn.dataset.email);
+        const original = copyBtn.textContent;
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => { copyBtn.textContent = original; }, 2000);
+      });
+    }
+  });
+</script>
 {% endblock %}

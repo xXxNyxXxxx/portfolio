@@ -1,44 +1,45 @@
 # Camille Contemprato | Developer Portfolio
 
-A responsive, dark-mode portfolio built with Flask and Jinja2. All content lives in one Python data file, so updating the site never means editing HTML.
+A responsive, dual-theme portfolio built with Flask and Jinja2 (Deep Navy dark mode by default with a Soft Mist-Blue light theme toggle). All content lives in one Python data file, so updating projects or experience never requires editing HTML.
 
 **Live site:** https://camille-portfolio.onrender.com
 
-> The site is hosted on Render's free plan. If it hasn't had visitors for a while, the first load can take up to a minute while the server wakes up.
+> The site is hosted on Render's free plan. If it hasn't had visitors for a while, the first load can take 30–50 seconds while the server wakes up.
 
 ## Features
 
-- Content separated from layout: projects, skills, and experience are defined in `data.py`
-- Dynamic project pages through slug routing (`/project/<project_id>`)
-- Jinja2 template inheritance with a shared base layout
-- Responsive Bootstrap 5 layout with custom dark theme styling
-- Custom 404 and 500 error pages
-- Secrets loaded from environment variables, with debug mode off by default
+- **Single-source content:** Profile details, skills, experience, and project case studies live in `data.py`
+- **Dual-theme system:** Deep Navy dark theme default with a Soft Mist-Blue light theme toggle persisted via `localStorage`
+- **Interactive project showcase:** Client-side category filtering (*Web Development* vs. *Enterprise & Data*) and dynamic slug routing (`/project/<project_id>`)
+- **Multi-photo project carousels:** Automatic cover thumbnails on project cards and Bootstrap 5 image carousels with captions on detail pages
+- **Production hygiene:** Dedicated `404.html` and `500.html` templates, `/health` check route, and environment-based secrets
 
 ## Tech stack
 
 | Area | Tools |
 | --- | --- |
 | Backend | Python, Flask, Werkzeug |
-| Frontend | HTML5, Jinja2, Bootstrap 5, CSS3 |
+| Frontend | HTML5, Jinja2, Bootstrap 5, CSS3, Vanilla JS |
 | Config | python-dotenv |
 | Deployment | Gunicorn, Render, GitHub |
 
 ## Project structure
 
-```
+```text
 portfolio/
-├── main.py              # Flask app, routes, error handlers
-├── data.py              # All site content (profile, skills, projects, experience)
-├── requirements.txt     # Pinned dependencies
-├── .env.example         # Template for environment variables
-├── static/css/style.css # Custom styling
+├── main.py                  # Flask app, routes, health check, error handlers
+├── data.py                  # All site content (profile, skills, projects, experience)
+├── requirements.txt         # Pinned dependencies
+├── .env.example             # Template for environment variables
+├── static/
+│   ├── css/style.css        # CSS custom properties & dual-theme layout styles
+│   └── images/projects/     # Project screenshots
 └── templates/
-    ├── base.html        # Shared layout: navbar and footer
-    ├── index.html       # Home page
-    ├── project.html     # Project detail page
-    └── 404.html         # Error page
-```
+    ├── base.html            # Shared layout: navbar, theme toggle, footer
+    ├── index.html           # Home page with Option 1 split hero & filterable grid
+    ├── project.html         # Project detail page with multi-photo carousel
+    ├── 404.html             # Not found error page
+    └── 500.html             # Server error page
 
 ## Run locally
 

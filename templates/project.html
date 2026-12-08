@@ -3,22 +3,85 @@
 {% block content %}
 <section class="section pt-5">
   <div class="container prose-wide">
-    <a href="{{ url_for('index') }}#projects" class="back-link">Back to projects</a>
-    <h1 class="mt-3">{{ project.title }}</h1>
-    <div class="tags mb-4">{% for t in project.tech %}<span class="tag">{{ t }}</span>{% endfor %}</div>
+    <a href="{{ url_for('index') }}#projects" class="back-link">&larr; Back to projects</a>
+
+    {% if project.status %}
+    <div class="mt-3">
+      <span class="project-status">{{ project.status }}</span>
+    </div>
+    {% endif %}
+
+    <h1 class="mt-2">{{ project.title }}</h1>
+    <div class="tags mb-4">
+      {% for t in project.tech %}<span class="tag">{{ t }}</span>{% endfor %}
+    </div>
+
+    {% if project.images and project.images|length > 1 %}
+    <div id="projectCarousel" class="carousel slide project-carousel mb-4" data-bs-ride="false">
+      <div class="carousel-indicators">
+        {% for img in project.images %}
+        <button type="button" data-bs-target="#projectCarousel" data-bs-slide-to="{{ loop.index0 }}"
+                class="{{ 'active' if loop.first }}"
+                aria-current="{{ 'true' if loop.first else 'false' }}"
+                aria-label="Slide {{ loop.index }}"></button>
+        {% endfor %}
+      </div>
+
+      <div class="carousel-inner">
+        {% for img in project.images %}
+        <div class="carousel-item {{ 'active' if loop.first }}">
+          <img src="{{ url_for('static', filename=img.src) }}" class="d-block w-100 carousel-img" alt="{{ img.caption or project.title }}">
+          {% if img.caption %}
+          <div class="carousel-caption-bar">
+            <span>{{ img.caption }}</span>
+            <span class="carousel-counter">{{ loop.index }} / {{ project.images|length }}</span>
+          </div>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+
+      <button class="carousel-control-prev" type="button" data-bs-target="#projectCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#projectCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+    {% elif project.images and project.images|length == 1 %}
+    <div class="project-single-media mb-4">
+      <img src="{{ url_for('static', filename=project.images[0].src) }}" alt="{{ project.images[0].caption or project.title }}" class="img-fluid w-100">
+      {% if project.images[0].caption %}
+      <div class="carousel-caption-bar">
+        <span>{{ project.images[0].caption }}</span>
+      </div>
+      {% endif %}
+    </div>
+    {% endif %}
+
     <p class="lead">{{ project.description }}</p>
 
     <h2 class="h4 mt-5">What I did</h2>
-    <ul class="highlights">{% for h in project.highlights %}<li>{{ h }}</li>{% endfor %}</ul>
+    <ul class="highlights">
+      {% for h in project.highlights %}<li>{{ h }}</li>{% endfor %}
+    </ul>
 
     <div class="d-flex flex-wrap gap-2 mt-4">
-      {% if project.github %}
-      <a class="btn btn-accent" href="{{ project.github }}" target="_blank" rel="noopener">View source on GitHub</a>
-      {% endif %}
       {% if project.live %}
-      <a class="btn btn-outline-light" href="{{ project.live }}" target="_blank" rel="noopener">Open live demo</a>
+      <a class="btn btn-accent" href="{{ project.live }}" target="_blank" rel="noopener">Open live demo &#8599;</a>
+      {% endif %}
+      {% if project.github %}
+      <a class="btn btn-outline-subtle" href="{{ project.github }}" target="_blank" rel="noopener">View source on GitHub &#8599;</a>
       {% endif %}
     </div>
+
+    {% if project.live and profile.hosting_note %}
+    <p class="hosting-note mt-3 mb-0">
+      <strong>Note:</strong> {{ profile.hosting_note }}
+    </p>
+    {% endif %}
   </div>
 </section>
 {% endblock %}
