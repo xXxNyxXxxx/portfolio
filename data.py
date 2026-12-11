@@ -283,6 +283,48 @@ PROJECTS = [
         "featured": True,
     },
     {
+        "id": "chroma-extract",
+        "category": "web",
+        "status": "Live on Render · Open Source",
+        "images": [
+            {
+                "src": "images/projects/color-extractor/chroma-extract-dark-hero.png",
+                "caption": "Dark-mode workspace image upload, proportional distribution bar & extracted swatch cards",
+            },
+            {
+                "src": "images/projects/color-extractor/chroma-extract-wcag-checker.png",
+                "caption": "Real-time WCAG 2.1 contrast checker with quick-assign FG/BG swatch controls",
+            },
+            {
+                "src": "images/projects/color-extractor/chroma-extract-light-mode.png",
+                "caption": "Adaptive light theme & custom color picker overrides for testing UI surfaces",
+            },
+            {
+                "src": "images/projects/color-extractor/chroma-extract-png-card.png",
+                "caption": "Client-side HTML5 Canvas export generating a shareable PNG palette reference card",
+            },
+        ],
+        "title": "ChromaExtract Image Color Palette & Accessibility Studio",
+        "summary": "Full-stack NumPy & Pillow color extraction studio with Median Cut clustering, real-time WCAG 2.1 contrast auditing, and multi-format exports.",
+        "description": (
+            "A full-stack Python and Flask web application that extracts dominant "
+            "color palettes from uploaded images in memory, verifies text legibility "
+            "against WCAG 2.1 AA/AAA standards, and exports ready-to-use CSS variables, "
+            "JSON specs, and shareable PNG palette cards."
+        ),
+        "highlights": [
+            "Built an in-memory NumPy and Pillow extraction pipeline using Median Cut quantization and alpha-channel masking so transparent cutouts never skew palettes toward black",
+            "Implemented dual extraction modes supporting both visually distinct color clusters and exact raw pixel-frequency counting",
+            "Engineered a live WCAG 2.1 contrast checker with automatic highest-contrast pairing, swatch quick-assign buttons (Set FG / Set BG), and custom color picker overrides",
+            "Added one-click HEX, RGB, and HSL clipboard copying alongside client-side exports for CSS custom properties, JSON specs, and HTML5 Canvas PNG cards",
+            "Hardened the application with Flask-WTF CSRF protection, strict MIME/header validation, a JSON REST API (/api/extract), and a 12-test pytest suite",
+        ],
+        "tech": ["Python", "Flask", "NumPy", "Pillow", "JavaScript", "HTML5 Canvas"],
+        "github": "https://github.com/xXxNyxXxxx/color-exrtractor",
+        "live": "https://color-exrtractor.onrender.com/",
+        "featured": True,
+    },
+    {
         "id": "hris-implementation",
         "category": "enterprise",
         "status": "Enterprise Case Study",
